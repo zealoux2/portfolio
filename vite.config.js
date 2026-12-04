@@ -10,7 +10,6 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/js/passkeys.js',
-                'resources/css/portfolio.css',
                 'resources/js/portfolio.js',
             ],
             refresh: true,
