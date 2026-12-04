@@ -9,7 +9,7 @@ RUN npm install -g npm@latest && npm ci
 
 COPY . .
 
-RUN npm run build
+RUN npx vp build
 
 
 # Build Laravel application
