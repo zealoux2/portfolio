@@ -1,18 +1,3 @@
-# Build frontend assets using modern Node.js
-FROM node:22-bookworm-slim AS frontend
-
-WORKDIR /app
-
-COPY package.json package-lock.json ./
-
-RUN npm install -g npm@latest && npm ci
-
-COPY . .
-
-RUN npx vp build
-
-
-# Build Laravel application
 FROM php:8.3-cli
 
 RUN apt-get update && apt-get install -y \
@@ -28,14 +13,14 @@ COPY . .
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-# Copy compiled frontend assets
-COPY --from=frontend /app/public/build ./public/build
-
 RUN chmod -R 775 storage bootstrap/cache
 
 ENV APP_ENV=production
 ENV APP_DEBUG=false
 ENV LOG_CHANNEL=stderr
+ENV SESSION_DRIVER=file
+ENV CACHE_STORE=file
+ENV QUEUE_CONNECTION=sync
 
 EXPOSE 10000
 
